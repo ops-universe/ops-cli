@@ -26,7 +26,7 @@ export async function validate(dir) {
   }
   return {ok:missing.length===0,missing};
 }
-export async function plan({name,template,dest}) {
+export async function plan({name,template,dest,product}) {
   validateName(name);
   const source=await realpath(template);
   const target=resolve(dest);
@@ -42,12 +42,13 @@ export async function plan({name,template,dest}) {
   async function walk(dir){for(const entry of (await readdir(dir)).sort()){if(skip(entry))continue;const path=join(dir,entry);const st=await lstat(path);if(st.isDirectory())await walk(path);else files.push(relative(source,path));}}
   await walk(source);
   const website=files.includes('website-react/index.html');
-  if(website)brandHtml(await readFile(join(source,'website-react/index.html'),'utf8'),branding(name));
-  return {source,destination:actualTarget,name,...selectPalette(name),files,generated:website?['website-react/public/favicon.svg','website-react/public/logo.svg']:[],modified:['.ops/project.json','package.json','README.md',...files.filter(f=>['package-lock.json','website-react/index.html','website-react/package.json','website-react/package-lock.json'].includes(f))],website};
+  if(website)brandHtml(await readFile(join(source,'website-react/index.html'),'utf8'),branding(name,product));
+  return {source,destination:actualTarget,name,...selectPalette(name),files,generated:[...(website?['website-react/public/favicon.svg','website-react/public/logo.svg']:[]),...(product?['product.json']:[])],modified:['.ops/project.json','package.json','README.md',...files.filter(f=>['package-lock.json','website-react/index.html','website-react/package.json','website-react/package-lock.json'].includes(f))],website};
 }
 export async function init(options) {
   const preview=await plan(options);
   const {source,destination:actualTarget,name}=preview;
+  const product=options.product;
   // Exclusive reservation: never overwrite.
   await mkdir(actualTarget);
   try {
@@ -56,15 +57,16 @@ export async function init(options) {
     }
     const metaPath=join(actualTarget,'.ops/project.json');
     const meta=JSON.parse(await readFile(metaPath,'utf8'));
-    await writeFile(metaPath,JSON.stringify({...meta,name,...selectPalette(name)},null,2)+'\n');
+    await writeFile(metaPath,JSON.stringify({...meta,name,...selectPalette(name),maturity:'scaffolded',...(product?{tagline:product.tagline,description:product.description}: {})},null,2)+'\n');
     const pkgPath=join(actualTarget,'package.json');
     const pkg=JSON.parse(await readFile(pkgPath,'utf8')); pkg.name=name.toLowerCase();
     await writeFile(pkgPath,JSON.stringify(pkg,null,2)+'\n');
     const lockPath=join(actualTarget,'package-lock.json');
     try {const lock=JSON.parse(await readFile(lockPath,'utf8'));lock.name=pkg.name;if(lock.packages?.[''])lock.packages[''].name=pkg.name;await writeFile(lockPath,JSON.stringify(lock,null,2)+'\n');}catch(e){if(e.code!=='ENOENT')throw e;}
-    await writeFile(join(actualTarget,'README.md'),'# '+name+'\n\nOps Universe project — Developer Preview. Generated from a local template. Replace this introduction with the actual business problem, architecture, quick start and evidence.\n\nRun npm ci and npm test. See AGENTS.md and ROADMAP.md.\n');
+    await writeFile(join(actualTarget,'README.md'),'# '+name+'\n\nScaffold only — not a Developer Preview or production release.\n\n'+(product?product.tagline+'\n\nPlanned scope: '+product.description+'\n\n':'')+'The synthetic starter example does not establish product functionality.\n\nRun npm ci and npm test. See AGENTS.md and ROADMAP.md.\n');
+    if(product) await writeFile(join(actualTarget,'product.json'),JSON.stringify({schemaVersion:1,id:product.id,name,category:product.category,tagline:product.tagline,description:product.description,brandPalette:product.brandPalette,maturity:'Scaffolded',verificationEvidence:{acceptance:'pending',releaseAuthorized:false}},null,2)+'\n');
     if(preview.website){
-      const web=join(actualTarget,'website-react'),brand=branding(name);
+      const web=join(actualTarget,'website-react'),brand=branding(name,product);
       const htmlPath=join(web,'index.html');
       await writeFile(htmlPath,brandHtml(await readFile(htmlPath,'utf8'),brand));
       await mkdir(join(web,'public'),{recursive:true});

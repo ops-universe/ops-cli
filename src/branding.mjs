@@ -77,13 +77,13 @@ export const colors = {
     "accent": "#e5c29b"
   }
 };
-export function branding(name){
+export function branding(name,product){
  if(typeof name!=='string'||!/^[A-Za-z][A-Za-z0-9-]{1,63}$/.test(name))throw new Error('Invalid project name');
  const identity=selectPalette(name);
- const {bg,accent}=colors[Object.hasOwn(colors,identity.palette)?identity.palette:'universe'];
+ const {bg,accent}=product?{bg:product.brandPalette.darkBackground,accent:product.brandPalette.darkAccent}:colors[Object.hasOwn(colors,identity.palette)?identity.palette:'universe'];
  const initials=name.slice(0,2).toUpperCase();
  const title=name+' | Ops Universe';
- const description=name+' — Ops Universe project starter. Developer Preview.';
+ const description=name+' — Ops Universe project starter. Scaffold only.';
  const favicon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="'+bg+'"/><text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="'+accent+'">'+initials+'</text></svg>\n';
  const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80"><rect width="360" height="80" rx="16" fill="'+bg+'"/><circle cx="40" cy="40" r="20" fill="none" stroke="'+accent+'" stroke-width="3"/><text x="75" y="49" font-family="sans-serif" font-size="25" fill="'+accent+'">'+name+'</text></svg>\n';
  return {title,description,favicon,logo,...identity};

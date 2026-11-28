@@ -37,3 +37,9 @@ The commands emit deterministic JSON, require clean tracked/untracked worktrees 
 ## Workspace readiness
 
 `node src/cli.mjs workspace doctor /path/to/workspace evalOps guardOps` reports each explicitly named repository's HEAD, branch and dirty state, and exits nonzero if any repository is missing, invalid, dirty or detached. Inspection errors are summarized without emitting raw Git errors or filenames. A ready result only means this local structural preflight passed; it does not establish remote repository identity, upstream freshness, unpushed work, environment dependencies, permissions or security. Same trusted-root and Git assumptions as snapshots. No automatic fixes.
+
+## Canonical catalog scaffold (local only)
+
+`ops-cli catalog-init agentOps --catalog /path/to/ops-catalog.json --sha256 REVIEWED_DIGEST --template /path/to/template --dest /path/to/agentOps --dry-run`
+
+Use a reviewed, schema-validated registry from a pinned standards revision and its independently computed SHA-256. Remove `--dry-run` only for a new local destination. Existing destinations are refused. This does not create remote repositories or qualify a product. Batch checkpoints and remote inventory are separate follow-up gates.
