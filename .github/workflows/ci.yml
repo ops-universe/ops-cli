@@ -23,10 +23,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ops-universe/ops-template
-          ref: c86aca224eae0a9bf17ded113f3343da885faa66
+          ref: ac3f5efd51848d46f8270734a6a79508f6c13b52
           path: integration-template
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ops-universe/ops-standards
+          ref: 2f3f8fa6882dfd1a5561d0e24c4723a6d9d717ed
+          path: integration-standards
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/e2e.mjs integration-template
+      - run: node scripts/pilot-e2e.mjs integration-template integration-standards/ops-catalog.json
