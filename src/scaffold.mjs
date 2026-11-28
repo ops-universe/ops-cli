@@ -1,3 +1,4 @@
+import {getProductBrand} from './shared-brand/brand.mjs';
 import {cp, lstat, readdir, readFile, writeFile, mkdir, rm, realpath} from 'node:fs/promises';
 import {resolve, join, relative, isAbsolute, dirname} from 'node:path';
 import {selectPalette} from './palette.mjs';
@@ -43,7 +44,7 @@ export async function plan({name,template,dest,product}) {
   await walk(source);
   const website=files.includes('website-react/index.html');
   if(website)brandHtml(await readFile(join(source,'website-react/index.html'),'utf8'),branding(name,product));
-  return {source,destination:actualTarget,name,...selectPalette(name),files,generated:[...(website?['website-react/public/favicon.svg','website-react/public/logo.svg']:[]),...(product?['product.json']:[])],modified:['.ops/project.json','package.json','README.md',...files.filter(f=>['package-lock.json','website-react/index.html','website-react/package.json','website-react/package-lock.json'].includes(f))],website};
+  return {source,destination:actualTarget,name,...selectPalette(name),files,generated:[...(website?['website-react/public/favicon.svg','website-react/public/logo.svg',...(getProductBrand(name)?['website-react/public/favicon-light.svg','website-react/public/logo-light.svg']:[])]:[]),...(product?['product.json']:[])],modified:['.ops/project.json','package.json','README.md',...files.filter(f=>['package-lock.json','website-react/index.html','website-react/package.json','website-react/package-lock.json'].includes(f))],website};
 }
 export async function init(options) {
   const preview=await plan(options);
@@ -72,6 +73,7 @@ export async function init(options) {
       await mkdir(join(web,'public'),{recursive:true});
       await writeFile(join(web,'public','favicon.svg'),brand.favicon);
       await writeFile(join(web,'public','logo.svg'),brand.logo);
+      if(brand.faviconLight){await writeFile(join(web,'public','favicon-light.svg'),brand.faviconLight);await writeFile(join(web,'public','logo-light.svg'),brand.logoLight);}
       for(const filename of ['package.json','package-lock.json']){
         const path=join(web,filename);
         try{const obj=JSON.parse(await readFile(path,'utf8'));obj.name=name.toLowerCase()+'-website';if(obj.packages?.[''])obj.packages[''].name=obj.name;await writeFile(path,JSON.stringify(obj,null,2)+'\n');}catch(e){if(e.code!=='ENOENT')throw e;}

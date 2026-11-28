@@ -29,11 +29,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ops-universe/ops-standards
-          ref: 2f3f8fa6882dfd1a5561d0e24c4723a6d9d717ed
+          ref: 85211cd5f67df376ade71d590a8c991223920cdc
           path: integration-standards
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: ops-universe/ops-ui
+          ref: 734f6485affea44e962a64d06fd7571ba48d43d7
+          path: integration-ui
+          persist-credentials: false
+      - name: Verify vendored brand source matches immutable UI
+        run: |
+          cmp src/shared-brand/brand-data.mjs integration-ui/src/brand-data.mjs
+          cmp src/shared-brand/brand.mjs integration-ui/src/brand.mjs
       - run: node scripts/e2e.mjs integration-template
       - run: node scripts/pilot-e2e.mjs integration-template integration-standards/ops-catalog.json

@@ -1,3 +1,4 @@
+import {brandSvg} from '../src/shared-brand/brand.mjs';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,rm,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -23,7 +24,8 @@ try{
    assert.match(await readFile(join(web,'src/main.jsx'),'utf8'),/SCAFFOLD ONLY/);
    run(dest,['ci']);run(dest,['test']);run(web,['ci']);run(web,['audit','--audit-level=high']);run(web,['run','build'],{VITE_BASE_PATH:'/'+name+'/'});
    assert.match(await readFile(join(web,'dist/index.html'),'utf8'),new RegExp('/'+name+'/assets/'));
-   assert.match(await readFile(join(web,'dist/logo.svg'),'utf8'),new RegExp(name));
-   console.log('Local starter build and smoke passed: '+name+'; product-specific functionality and palette registration are separate gates.');
+   for(const [file,kind,mode] of [['logo.svg','logo','dark'],['favicon.svg','icon','dark'],['logo-light.svg','logo','light'],['favicon-light.svg','icon','light']])assert.equal(await readFile(join(web,'dist',file),'utf8'),brandSvg(name,{kind,mode}));
+   assert.equal(JSON.parse(await readFile(join(dest,'.ops/project.json'),'utf8')).paletteStatus,'registered');
+   console.log('Local starter build and smoke passed: '+name+'; product-specific functionality remains a separate gate.');
  }
 }finally{await rm(root,{recursive:true,force:true})}
