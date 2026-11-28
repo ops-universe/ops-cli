@@ -1,3 +1,4 @@
+import {getProductBrand,brandSvg} from './shared-brand/brand.mjs';
 import {selectPalette} from './palette.mjs';
 export const colors = {
   "universe": {
@@ -80,6 +81,11 @@ export const colors = {
 export function branding(name,product){
  if(typeof name!=='string'||!/^[A-Za-z][A-Za-z0-9-]{1,63}$/.test(name))throw new Error('Invalid project name');
  const identity=selectPalette(name);
+ const canonical=getProductBrand(name);
+ if(canonical){
+  if(product && (product.name!==canonical.name||product.tagline!==canonical.tagline||['lightBackground','lightAccent','darkBackground','darkAccent'].some(k=>product.brandPalette?.[k]!==canonical.palette[k])))throw new Error('Catalog brand differs from pinned shared UI');
+  return {title:canonical.name+' | Ops Universe',description:canonical.name+' — Ops Universe project starter. Scaffold only.',favicon:brandSvg(name),logo:brandSvg(name,{kind:'logo'}),faviconLight:brandSvg(name,{mode:'light'}),logoLight:brandSvg(name,{mode:'light',kind:'logo'}),...identity};
+ }
  const {bg,accent}=product?{bg:product.brandPalette.darkBackground,accent:product.brandPalette.darkAccent}:colors[Object.hasOwn(colors,identity.palette)?identity.palette:'universe'];
  const initials=name.slice(0,2).toUpperCase();
  const title=name+' | Ops Universe';
@@ -90,5 +96,5 @@ export function branding(name,product){
 }
 export function brandHtml(html,brand){
  if(!/<title>[^<]*<\/title>/i.test(html)||!/<meta name="description" content="[^"]*">/i.test(html))throw new Error('Unsupported website HTML template');
- return html.replace(/<title>[^<]*<\/title>/i,()=>'<title>'+brand.title+'</title>').replace(/<meta name="description" content="[^"]*">/i,()=>'<meta name="description" content="'+brand.description+'">').replace('</head>','<link rel="icon" type="image/svg+xml" href="./favicon.svg"><meta property="og:title" content="'+brand.title+'"><meta property="og:description" content="'+brand.description+'"></head>');
+ return html.replace(/<title>[^<]*<\/title>/i,()=>'<title>'+brand.title+'</title>').replace(/<meta name="description" content="[^"]*">/i,()=>'<meta name="description" content="'+brand.description+'">').replace('</head>','<link rel="icon" type="image/svg+xml" href="./favicon.svg">'+(brand.faviconLight?'<link rel="icon" type="image/svg+xml" href="./favicon-light.svg" media="(prefers-color-scheme: light)">':'')+'<meta property="og:title" content="'+brand.title+'"><meta property="og:description" content="'+brand.description+'"></head>');
 }

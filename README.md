@@ -49,3 +49,7 @@ Use a reviewed, schema-validated registry from a pinned standards revision and i
 `ops-cli catalog-batch --catalog /path/to/ops-catalog.json --sha256 REVIEWED_DIGEST --template /path/to/template --root /existing/output [--dry-run] harnessOps agentOps contextOps`
 
 All destinations are preflighted before any output write. Resume accepts an existing directory only when a fresh generation matches its entire tree (including file modes); changed directories, symlinks and unknown products are rejected. Run before installing dependencies or editing generated files. A partial failure reports the blocked product and stops. No remote writes; this assumes trusted local directories with no concurrent writers. Dry-run may create and remove isolated temporary comparison trees, never destination files. This is starter verification, not product acceptance or branding registration.
+
+## Shared brand source
+
+The zero-dependency scaffolder vendors exactly the two pure SVG brand modules from ops-ui commit `734f6485affea44e962a64d06fd7571ba48d43d7`; CI checks byte equality against that immutable revision. All canonical products generate four matching light/dark assets and registered palette metadata. Catalog/brand drift fails closed rather than silently falling back. Existing repositories are not modified.
