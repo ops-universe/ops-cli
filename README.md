@@ -43,3 +43,9 @@ The commands emit deterministic JSON, require clean tracked/untracked worktrees 
 `ops-cli catalog-init agentOps --catalog /path/to/ops-catalog.json --sha256 REVIEWED_DIGEST --template /path/to/template --dest /path/to/agentOps --dry-run`
 
 Use a reviewed, schema-validated registry from a pinned standards revision and its independently computed SHA-256. Remove `--dry-run` only for a new local destination. Existing destinations are refused. This does not create remote repositories or qualify a product. Batch checkpoints and remote inventory are separate follow-up gates.
+
+## Local batch generation and resume
+
+`ops-cli catalog-batch --catalog /path/to/ops-catalog.json --sha256 REVIEWED_DIGEST --template /path/to/template --root /existing/output [--dry-run] harnessOps agentOps contextOps`
+
+All destinations are preflighted before any output write. Resume accepts an existing directory only when a fresh generation matches its entire tree (including file modes); changed directories, symlinks and unknown products are rejected. Run before installing dependencies or editing generated files. A partial failure reports the blocked product and stops. No remote writes; this assumes trusted local directories with no concurrent writers. Dry-run may create and remove isolated temporary comparison trees, never destination files. This is starter verification, not product acceptance or branding registration.
