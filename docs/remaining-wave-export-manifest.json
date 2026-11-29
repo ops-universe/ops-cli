@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "exportHead": "a4f5f42d5af1b19fc4b4c14050c6ca6199639f64",
+  "qualificationRun": 46211893273,
+  "qualificationJob": 141187232241,
+  "catalogSha256": "154ad64fc970c06dc469e62578406e0300d01e07fa05e3f4c15fe2b7cd327fad",
+  "products": [
+    {
+      "name": "memoryOps",
+      "domain": "context",
+      "runId": 46213508741,
+      "jobId": 141192257920,
+      "sha256": "b5e941eac701b7f6468313976a88dfb9a1cfd9f72b41754fba36cf5ec8ba01f0"
+    },
+    {
+      "name": "promptOps",
+      "domain": "context",
+      "runId": 46213508741,
+      "jobId": 141192257749,
+      "sha256": "6f6b2a85d098cc4b9cd973d8970485b6b4b27255c4c8666f31e92222a7a3f2d0"
+    },
+    {
+      "name": "knowledgeOps",
+      "domain": "context",
+      "runId": 46213508741,
+      "jobId": 141192257913,
+      "sha256": "11525509d931425751c93ae74d0e36966398e4e4d917706020528fec45a40a47"
+    },
+    {
+      "name": "vectorOps",
+      "domain": "context",
+      "runId": 46213508741,
+      "jobId": 141192257902,
+      "sha256": "81c1de4120e57ba2f5923c5830d2cca0e9ede988eb1b3d460a281a72301fa27d"
+    },
+    {
+      "name": "documentOps",
+      "domain": "context",
+      "runId": 46213508741,
+      "jobId": 141192257930,
+      "sha256": "b2f873f3610bc2e0c266fd752cbe3c3594c42ac2392995dfdc4459f888d0593f"
+    },
+    {
+      "name": "modelOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257795,
+      "sha256": "7c17dd0e235450d302c9f397c4199a39a0c244dbe306eaad48ecf04a045ce715"
+    },
+    {
+      "name": "inferenceOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257773,
+      "sha256": "7385be6cccb232da2b7c0bdd3d8ed3da097966c5ff813caf471e54b645aa75ed"
+    },
+    {
+      "name": "fineTuneOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257639,
+      "sha256": "9fed7e3fedbfe36f185f88334337774f0cca638f5b7185720074b53fd28d292b"
+    },
+    {
+      "name": "localOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257803,
+      "sha256": "cebb1ac18d758219b801239e064d5ab9afdd0570a29286fdeaf51ab58f3568c6"
+    },
+    {
+      "name": "edgeOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257775,
+      "sha256": "b648050c87129f22b1b264b5d868c80a078492b9ee94c8c1d130a1a2e3bf809a"
+    },
+    {
+      "name": "gpuOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257783,
+      "sha256": "e8f8145f3f8725821d4535997a6d012e91dd3129074d410d25515c6bfe30f400"
+    },
+    {
+      "name": "cacheOps",
+      "domain": "models",
+      "runId": 46213508647,
+      "jobId": 141192257813,
+      "sha256": "d4b938f78bfa97661195e7c5ed56262e7bd24f61cb27a62d5f14378fe4a47818"
+    },
+    {
+      "name": "securityOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257466,
+      "sha256": "b69a0481ab23a9d7535f6b38e316b15d1c06e2bdb49e9e0ad0842790619b6ecf"
+    },
+    {
+      "name": "policyOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257641,
+      "sha256": "269e112256c78ad104d4aa6e0cecb1438d5a43bdcf691a31ac05333062fa285c"
+    },
+    {
+      "name": "identityOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257632,
+      "sha256": "26a16ba78f21508ad820f9ca911da4604638cb7573c8da01668339a17ed3bdd6"
+    },
+    {
+      "name": "privacyOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257691,
+      "sha256": "78cc070edf4a4f3d5df3b2cdf9ad34a9fb7248a37ca09f17b93f09b6462f201e"
+    },
+    {
+      "name": "auditOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257663,
+      "sha256": "7e0f67c7b26feb53dcd3b02e2690475c67895751cda5a1ddd7515202d335499d"
+    },
+    {
+      "name": "riskOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257698,
+      "sha256": "65ff846d1b57bc7ce66e1dc7050f3271c6f2af2b6edc4a7d63ec87c9f0390045"
+    },
+    {
+      "name": "redTeamOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257688,
+      "sha256": "eba9c63410ccb6810611825dfc350b89fdeb5ae864d52441439ce23b51b40afa"
+    },
+    {
+      "name": "supplyChainOps",
+      "domain": "security",
+      "runId": 46213508608,
+      "jobId": 141192257648,
+      "sha256": "5e68f1cba0f614d526df0fabac9f43e6c2c338ca406f62fcb2b0245f626e7aa7"
+    },
+    {
+      "name": "testOps",
+      "domain": "quality",
+      "runId": 46213508607,
+      "jobId": 141192257659,
+      "sha256": "5b354f9843c9a27cdac11e7ee257be194cefeef3d3894ee3b87bddeded78662c"
+    },
+    {
+      "name": "benchmarkOps",
+      "domain": "quality",
+      "runId": 46213508607,
+      "jobId": 141192257352,
+      "sha256": "76ccf16e97726834df27658289f4b07286d687da6eac7c0fb7ae74743a5ebfdb"
+    },
+    {
+      "name": "feedbackOps",
+      "domain": "quality",
+      "runId": 46213508607,
+      "jobId": 141192257580,
+      "sha256": "51d6e7ed83ef6a78a969f31fea8af3ae4f3453be23486e64fb1f449e9e491d0b"
+    },
+    {
+      "name": "learningOps",
+      "domain": "quality",
+      "runId": 46213508607,
+      "jobId": 141192257634,
+      "sha256": "5fc71c68ea873cd323abaa68e89df6a1d007d200a28dcb82fc6c406b44d0efa2"
+    },
+    {
+      "name": "simulationOps",
+      "domain": "quality",
+      "runId": 46213508607,
+      "jobId": 141192257571,
+      "sha256": "52b79ca311579c244bd19941c7179068b4908d61fbf24740c1ac2eb6f9ad16ce"
+    },
+    {
+      "name": "syntheticOps",
+      "domain": "quality",
+      "runId": 46213508607,
+      "jobId": 141192257569,
+      "sha256": "50df9971c15ca78edcb20ee42bbe3f35ef4585a7735406885c21462506106d85"
+    },
+    {
+      "name": "gatewayOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257594,
+      "sha256": "66201fdcf4f5912e2957ac838248b5b2185a7d89152372207da929e2e7ee0aa8"
+    },
+    {
+      "name": "deployOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257590,
+      "sha256": "a4a85f8fcc18500d0f1b9ddfa8fc367aa12279b376f8fd6ec68ca9470b3e1770"
+    },
+    {
+      "name": "costOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257613,
+      "sha256": "59035e1597771860d2f849f83c46c80936463ef8f5309b9a53b2f635e3198f86"
+    },
+    {
+      "name": "paymentOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257665,
+      "sha256": "3da9b911b6c6c3d57699fcaa4ed662f989e05c7be0a7b3aaf2b65ec022db26c3"
+    },
+    {
+      "name": "registryOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257382,
+      "sha256": "1a92fd81ddfeea21acbdf0c441f5445dcadd7f86493190353f9fcbd9869a26b0"
+    },
+    {
+      "name": "marketplaceOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257522,
+      "sha256": "56be6fb485014bf2cb849151549c90f7ec3ce199e901548518ce1a381cb5a073"
+    },
+    {
+      "name": "connectorOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257579,
+      "sha256": "4519e8f0e5f320ec832d4d8b26ac809c82687ff2e4f52c7b9730a593103f26d2"
+    },
+    {
+      "name": "codeOps",
+      "domain": "delivery",
+      "runId": 46213508592,
+      "jobId": 141192257528,
+      "sha256": "1f6d6d94944501d26550e531224b1b1a03a84cfc2ac77f51991c5f93ef87b914"
+    },
+    {
+      "name": "voiceOps",
+      "domain": "multimodal",
+      "runId": 46213508594,
+      "jobId": 141192257536,
+      "sha256": "7a7bae0ca38747bd569e80663f3e9141749ec7ebbba581ac0abc0ff83e67d81a"
+    },
+    {
+      "name": "multimodalOps",
+      "domain": "multimodal",
+      "runId": 46213508594,
+      "jobId": 141192257249,
+      "sha256": "cd7e0cc5c3016ce107696f158ce8dfdb12396999a8e232761485c25d62d7b257"
+    }
+  ]
+}
