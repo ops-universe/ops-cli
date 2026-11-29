@@ -1,19 +1,22 @@
-name: Pilot scaffold export
+name: Catalog scaffold export
 on:
   pull_request:
     paths:
       - scripts/export-pilot.mjs
+      - scripts/verify-catalog-exports.mjs
       - .github/workflows/pilot-scaffold-export.yml
   workflow_dispatch:
+    inputs:
+      product:
+        description: Exact planned canonical product name
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
   export:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    strategy:
-      matrix:
-        product: [harnessOps, agentOps, contextOps]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -33,7 +36,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Generate bounded text-only pilot export
+      - name: Verify all 44 planned products on pull requests
+        if: github.event_name == 'pull_request'
+        run: node scripts/verify-catalog-exports.mjs integration-template integration-standards/ops-catalog.json 154ad64fc970c06dc469e62578406e0300d01e07fa05e3f4c15fe2b7cd327fad
+      - name: Export one explicitly selected planned product
+        if: github.event_name == 'workflow_dispatch'
         env:
-          PRODUCT: ${{ matrix.product }}
-        run: node scripts/export-pilot.mjs integration-template integration-standards/ops-catalog.json "$PRODUCT"
+          PRODUCT: ${{ inputs.product }}
+        run: node scripts/export-pilot.mjs integration-template integration-standards/ops-catalog.json "$PRODUCT" 154ad64fc970c06dc469e62578406e0300d01e07fa05e3f4c15fe2b7cd327fad
