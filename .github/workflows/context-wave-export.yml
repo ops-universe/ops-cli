@@ -1,0 +1,39 @@
+name: context wave scaffold export
+on:
+  pull_request:
+    paths:
+      - .github/workflows/context-wave-export.yml
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        product: [memoryOps, promptOps, knowledgeOps, vectorOps, documentOps]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ops-universe/ops-template
+          ref: 7656b6f060738d3f59a183a1b7efebf8789c9ddb
+          path: integration-template
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ops-universe/ops-standards
+          ref: 172c4a4ad121d3efe735b57cd1854cc9d25edd91
+          path: integration-standards
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Export reviewed context wave
+        env:
+          PRODUCT: ${{ matrix.product }}
+        run: node scripts/export-pilot.mjs integration-template integration-standards/ops-catalog.json "$PRODUCT" 154ad64fc970c06dc469e62578406e0300d01e07fa05e3f4c15fe2b7cd327fad
